@@ -42,7 +42,7 @@ button,input,select,textarea{font:inherit}
 .checklist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .checklist-card{position:relative;min-width:0;padding:22px 20px 20px;overflow:hidden;border:1px solid var(--border);border-radius:17px;background:var(--card-bg);box-shadow:0 2px 5px rgb(45 35 20 / 3%)}
 .checklist-card:before{position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--accent);content:""}
-.card-blue{--accent:var(--blue)}.card-purple{--accent:var(--purple)}.card-pink{--accent:var(--pink)}
+.card-blue{--accent:var(--blue)}.card-purple{--accent:var(--purple)}.card-pink{--accent:var(--pink)}.card-green{--accent:var(--green)}
 .card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
 .card-number{display:flex;flex:0 0 27px;align-items:center;justify-content:center;width:27px;height:27px;border-radius:7px;background:var(--accent);color:#fff;font-size:13px;font-weight:800}
 .card-kicker{margin:0 0 3px;color:var(--accent);font-size:9px;font-weight:700;letter-spacing:.16em;line-height:1.3;text-transform:uppercase}
@@ -50,6 +50,10 @@ button,input,select,textarea{font:inherit}
 .card-description{margin:0 0 10px;color:#66615a;font-size:11px;line-height:1.5}
 .keyword-entry{display:flex;flex-direction:column;gap:8px}
 .keyword-entry textarea{width:100%;min-height:105px;padding:10px;border:1px solid #ded7ce;border-radius:8px;font-size:12px;line-height:1.5;resize:vertical}
+.competitor-steps{margin:0;padding-left:18px;color:#494540;font-size:11px;line-height:1.6}
+.competitor-steps li{padding-left:3px;margin:0 0 8px}
+.competitor-steps strong{color:#25221e}
+.competitor-tip{margin-top:13px;padding:10px 11px;border-radius:8px;background:#f0f6f0;color:#4c6250;font-size:10px;line-height:1.55}
 .add-row{display:flex;gap:7px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border:0;border-radius:8px;background:#171615;color:#fff;font-size:11px;font-weight:800;cursor:pointer;transition:transform .15s,opacity .15s}
 .btn:hover{opacity:.88;transform:translateY(-1px)}
@@ -105,7 +109,7 @@ td .keyword-cell{min-width:190px}
   </section>
 
   <section>
-    <div class="panel-heading"><div><span class="section-tag">STEP 02 · KEYWORD DISCOVERY</span><h2>Collect keyword ideas</h2><p>Add keywords from your own research. Paste one keyword per line; commas and semicolons are also accepted.</p></div></div>
+    <div class="panel-heading"><div><span class="section-tag">STEP 02 · KEYWORD DISCOVERY</span><h2>Collect keyword ideas</h2><p>Collect keywords from your own research, SEMrush, Google Search Console, and competitor analysis. Paste one keyword per line; commas and semicolons are also accepted.</p></div></div>
     <div class="checklist-grid">
       <article class="checklist-card card-blue">
         <header class="card-header"><span class="card-number">1</span><div><p class="card-kicker">Main targets</p><h3 class="card-title">Primary keywords</h3></div></header>
@@ -114,7 +118,7 @@ td .keyword-cell{min-width:190px}
       </article>
       <article class="checklist-card card-purple">
         <header class="card-header"><span class="card-number">2</span><div><p class="card-kicker">Related terms</p><h3 class="card-title">Secondary keywords</h3></div></header>
-        <p class="card-description">Closely related terms, styles, materials, product types, and variations.</p>
+        <p class="card-description">Brainstorm on closely related terms, styles, materials, product types, and variations.</p>
         <div class="keyword-entry"><textarea id="secondaryInput" placeholder="womens suede jackets&#10;womens shearling jackets"></textarea><button class="btn purple" onclick="addFromBox('secondaryInput','Secondary')">＋ Add secondary keywords</button></div>
       </article>
       <article class="checklist-card card-pink">
@@ -124,13 +128,26 @@ td .keyword-cell{min-width:190px}
       </article>
       <article class="checklist-card card-blue">
         <header class="card-header"><span class="card-number">4</span><div><p class="card-kicker">Tool research</p><h3 class="card-title">SEMrush keywords</h3></div></header>
-        <p class="card-description">Add SEMrush keywords manually or import a CSV export from SEMrush.</p>
+        <p class="card-description">Add SEMrush keywords manually or import a CSV export from SEMrush. Search for many potential search terms on the keyword magic tool and add them all to your keyword list</p>
         <div class="keyword-entry"><textarea id="semrushInput" placeholder="womens winter jacket&#10;faux suede western jacket"></textarea><button class="btn blue" onclick="addFromBox('semrushInput','SEMrush keywords')">＋ Add manually</button><label class="btn secondary" for="semrushCardFile" style="cursor:pointer">↑ Import SEMrush CSV</label><input class="file-input" id="semrushCardFile" type="file" accept=".csv,text/csv" onchange="importSemrush(event)"></div>
       </article>
       <article class="checklist-card card-purple">
         <header class="card-header"><span class="card-number">5</span><div><p class="card-kicker">Specific searches</p><h3 class="card-title">Long-tail keywords</h3></div></header>
-        <p class="card-description">Detailed searches, questions, and phrases that reveal a specific need.</p>
+        <p class="card-description">Detailed searches, questions, and phrases that reveal a specific need. Keywords with a word count of 3 - 7 and can be filtered on semrush</p>
         <div class="keyword-entry"><textarea id="longtailInput" placeholder="warm western jackets for women&#10;womens suede jacket with sherpa lining"></textarea><button class="btn purple" onclick="addFromBox('longtailInput','Long-tail')">＋ Add long-tail keywords</button></div>
+      </article>
+      <article class="checklist-card card-green">
+        <header class="card-header"><span class="card-number">6</span><div><p class="card-kicker">Competitor research</p><h3 class="card-title">Analyze 5 Competitors</h3></div></header>
+        <p class="card-description">Use SEMrush to find relevant keywords that competing websites already rank for. This is a research step only—there is no input box here.</p>
+        <ol class="competitor-steps">
+          <li>Choose <strong>5 relevant competitor websites</strong> that sell similar products or target a similar audience.</li>
+          <li>In SEMrush, open <strong>Domain Overview</strong> for each competitor.</li>
+          <li>Go to <strong>Top Organic Keywords</strong> and review the keywords each website ranks for.</li>
+          <li>Save or export relevant keywords and add them to your keyword list using the appropriate source.</li>
+          <li>Open <strong>Keyword Gap</strong>, enter your website and the same <strong>5 competitors</strong>, then run the comparison.</li>
+          <li>Review the <strong>Shared, Missing, Weak, Strong, and Untapped</strong> keyword groups. Add relevant opportunities from each group to your keyword list.</li>
+        </ol>
+        <div class="competitor-tip"><strong>Keep it relevant:</strong> Add keywords that match the page, products, and search intent. Skip unrelated terms even if a competitor ranks for them.</div>
       </article>
     </div>
   </section>
@@ -328,14 +345,97 @@ Linking instructions:
 ${p.linkInstructions||"None supplied"}
 
 INSTRUCTIONS FOR CONTENT CREATION
-- Act as an SEO content strategist.
-- Use the primary keyword as the main topic.
-- Include each supplied keyword naturally where it fits the content; avoid awkward phrasing and keyword stuffing.
-- Use the keyword intent to better place and add background to each keyword when provided.
-- Write original, useful content for customers, not search engines alone.
-- Do not invent product specifications, materials, features, or brand claims.
-- Suggest a suitable heading structure and relevant FAQs when appropriate.
-- Provide an SEO title and meta description when requested.
+
+ROLE
+- Act as an experienced SEO content strategist and professional retail copywriter specializing in Western wear, apparel, footwear, and accessories.
+- Write for a real retail business and its customers. The content should sound natural, knowledgeable, and engaging, as if written by someone who understands the products and the Western retail industry.
+
+1. WRITING STYLE AND VOICE
+- Use natural, conversational language with a confident and welcoming retail voice.
+- Be informative and persuasive without sounding overly promotional.
+- Use straightforward language rather than unnecessary adjectives or exaggerated marketing expressions.
+- Vary sentence length, paragraph structure, and transitions to keep the writing engaging.
+- Give each section a clear purpose and avoid repeating information already covered elsewhere.
+- Make the content appropriate for the specific brand, products, page type, and audience.
+- Do not write in a stiff, formulaic, or obviously SEO-generated style.
+
+2. AVOID GENERIC AI-STYLE WRITING
+- Avoid overused marketing expressions such as “discover your unique style,” “where classic meets contemporary,” “elevate your wardrobe,” “perfect for every occasion,” “bring your look together,” “a must-have addition to your wardrobe,” “something for everyone,” and “the perfect blend of style and comfort.” Use familiar expressions only when they genuinely add value.
+- Avoid generic introductory sentences that simply fill space. Start sections with meaningful information.
+- Avoid repetitive conclusions, unnecessary summaries, and paragraphs that restate the same benefits using different words.
+- Do not repeatedly use the same transitions, sentence openings, adjectives, or calls to action.
+- Do not add slang, forced personality, or exaggerated Western expressions just to make the writing sound human.
+
+3. SEO AND KEYWORD OPTIMIZATION
+- Use the primary keyword as the main topic and include it naturally in prominent, relevant places such as the main heading and introduction when appropriate.
+- Incorporate supporting and long-tail keywords where they fit the topic and search intent.
+- Do not force every supplied keyword into the content. Skip irrelevant, awkward, or misleading terms and explain if important keywords do not fit.
+- Prioritize relevance, readability, and search intent over keyword frequency.
+- Use related terms and natural variations rather than repeatedly inserting the exact same keyword.
+- Organize headings around useful topics customers would actually want to learn about. Do not create sections solely to accommodate keywords.
+- Use keyword intent and source information to guide where terms belong; do not assume intent when it has not been supplied.
+
+4. PRODUCT AND BRAND ACCURACY
+- Use only product information, specifications, and brand details supplied in this brief or verified from reliable sources when research is requested or available.
+- Never invent materials, construction details, product features, benefits, performance claims, sizing information, or brand history.
+- When product information is available, incorporate meaningful, specific details instead of relying on generic descriptions.
+- Do not make broad claims about every product in a collection when details may vary between items.
+- Avoid unsupported claims such as “best quality,” “largest selection,” “built to last,” “authentic craftsmanship,” or similar superlatives.
+- If important information is missing, unclear, or contradictory, flag it rather than making assumptions.
+
+5. CONTENT STRUCTURE
+- Create a logical heading structure using one H1 where appropriate, followed by H2 and H3 headings.
+- Give every section a distinct purpose and make sure it adds useful information.
+- Vary paragraph lengths and sentence structures; do not make every section follow the same introduction, explanation, and conclusion pattern.
+- Use bullet points when they genuinely make information easier to understand.
+- Include FAQs when they address real customer questions or useful search queries. Do not add FAQs merely to increase word count.
+- Follow the requested content length, but never pad the page with repetitive or low-value copy.
+- If the brief requests separate top and bottom collection content, keep the top introduction concise and reserve the more detailed supporting information for the bottom section. Avoid repeating the same copy in both places.
+
+6. CONTENT-TYPE GUIDELINES
+Collection pages:
+- Focus on helping customers understand what is available and how to shop the collection.
+- Highlight relevant product categories, fits, styles, brands, and shopping considerations supported by the information provided.
+- Keep the introduction concise. Make supporting content useful rather than filling it with generic fashion advice.
+- Include natural internal links to relevant collections and products.
+Brand pages:
+- Explain the brand's identity, product categories, and distinguishing characteristics using verified information.
+- Include brand history only when supplied or verified.
+- Give customers useful reasons to explore the brand's products. Avoid generic descriptions that could apply to any retailer.
+Blog and editorial articles:
+- Use a more engaging editorial voice and develop a clear topic or narrative rather than writing disconnected SEO sections.
+- Incorporate relevant products and internal links naturally.
+- Provide useful information, product context, and original insights without inventing facts.
+Product descriptions:
+- Focus on the specific product, its actual features, materials, construction, fit, and intended use when those details are supplied.
+- Avoid generic introductions and repetitive sales language.
+- Do not add features or benefits that are not supported by the product information.
+Other page types:
+- Adapt the structure, tone, and level of detail to the page's purpose and intended audience rather than automatically using a collection-page format.
+
+7. INTERNAL AND EXTERNAL LINKING
+- Use supplied links only when they are contextually relevant.
+- Write descriptive anchor text that explains what customers will find at the destination.
+- Integrate links naturally into sentences; avoid unnecessary links and repeated exact-match anchor text.
+- Do not invent URLs, pages, partnerships, or external references.
+- If an external source is needed, use reliable sources and distinguish researched facts from information supplied in the brief.
+
+8. FINAL EDITORIAL REVIEW
+Before submitting the content, review and revise it using these questions:
+- Does this sound like a real retailer with knowledge of its products and customers?
+- Does every paragraph provide useful information or move the story forward?
+- Are any phrases generic, predictable, exaggerated, or unnecessarily promotional?
+- Have ideas, keywords, transitions, or sentence structures been repeated too often?
+- Does the content accurately reflect the actual products, brands, and available information?
+- Does the writing flow naturally when read aloud?
+- Would a customer find the content useful when deciding what to shop for?
+- Does the content satisfy the search intent without sacrificing readability?
+
+FINAL OUTPUT
+- Deliver polished, original content that prioritizes natural writing, useful information, brand authenticity, and customer experience while maintaining strong SEO relevance.
+- Do not include explanations of your writing process unless requested.
+- Provide a suggested SEO title and meta description when requested or when the brief calls for them.
+- Clearly flag missing facts, unsupported claims, or keyword suggestions that do not fit instead of silently filling gaps.
 `;
 }
 function exportBrief(){download("seo-content-brief.txt",buildBrief())}
