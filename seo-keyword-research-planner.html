@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Keyword Research & Content Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--page-bg:#faf5eb;--card-bg:#fff;--text:#171615;--muted:#5c5853;--blue:#56a9d8;--purple:#7950d9;--pink:#d65b91;--green:#5c9b70;--highlight:#f4e7a0;--border:#e7e0d7;--red:#b94b55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page-bg);color:var(--text);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+.seo-landing{width:100%;padding:30px 24px 44px}
+.seo-container{width:100%;max-width:1180px;margin:0 auto}
+.eyebrow{margin:0 0 10px;color:#77716a;font-size:10px;font-weight:700;letter-spacing:2.4px;line-height:1.5;text-align:center;text-transform:uppercase}
+.hero-title{margin:0;font-size:clamp(30px,4.2vw,47px);font-weight:800;letter-spacing:-1.8px;line-height:1.1;text-align:center}
+.hero-title .highlight{position:relative;display:inline;z-index:0;white-space:normal}
+.hero-title .highlight:after{position:absolute;z-index:-1;right:-3px;bottom:2px;left:-3px;height:11px;background:var(--highlight);content:"";transform:rotate(-1deg)}
+.hero-description{max-width:850px;margin:12px auto 0;color:#494540;font-size:13px;font-weight:500;line-height:1.65;text-align:center}
+.announcement{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;width:fit-content;max-width:100%;margin:24px auto 30px;padding:12px 20px;border-radius:12px;background:#11100f;color:#fff;font-size:12px;line-height:1.6;text-align:center}
+.announcement code{padding:3px 8px;border-radius:4px;background:#f1e5a3;color:#26221b;font-family:"Courier New",monospace;font-size:12px;font-weight:700}
+.announcement-note{color:#e2dfdb}
+.panel{margin:0 0 18px;padding:22px;border:1px solid var(--border);border-radius:17px;background:#fff;box-shadow:0 2px 5px rgb(45 35 20 / 3%)}
+.panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:17px}
+.panel-heading h2{margin:0;font-size:19px;letter-spacing:-.6px}
+.panel-heading p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.section-tag{color:#77716a;font-size:9px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:800;color:#34312d}
+.field input,.field select,.field textarea,.inline-input{width:100%;min-width:0;padding:10px 11px;border:1px solid #ded7ce;border-radius:8px;background:#fff;color:#24211e;font-size:12px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus,.inline-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgb(86 169 216 / 13%)}
+.field textarea{min-height:96px;resize:vertical;line-height:1.55}
+.field .hint{color:#77716a;font-size:10px;line-height:1.45}
+.checkbox-options{display:flex;flex-wrap:wrap;gap:12px;margin-top:2px}
+.checkbox-option{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #ded7ce;border-radius:8px;background:#fff;font-size:12px;font-weight:600;cursor:pointer}
+.checkbox-option input{width:15px;height:15px;accent-color:#328fc4}
+#collectionPlacement[hidden]{display:none}
+.checklist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.checklist-card{position:relative;min-width:0;padding:22px 20px 20px;overflow:hidden;border:1px solid var(--border);border-radius:17px;background:var(--card-bg);box-shadow:0 2px 5px rgb(45 35 20 / 3%)}
+.checklist-card:before{position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--accent);content:""}
+.card-blue{--accent:var(--blue)}.card-purple{--accent:var(--purple)}.card-pink{--accent:var(--pink)}
+.card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card-number{display:flex;flex:0 0 27px;align-items:center;justify-content:center;width:27px;height:27px;border-radius:7px;background:var(--accent);color:#fff;font-size:13px;font-weight:800}
+.card-kicker{margin:0 0 3px;color:var(--accent);font-size:9px;font-weight:700;letter-spacing:.16em;line-height:1.3;text-transform:uppercase}
+.card-title{margin:0;font-size:16px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
+.card-description{margin:0 0 10px;color:#66615a;font-size:11px;line-height:1.5}
+.keyword-entry{display:flex;flex-direction:column;gap:8px}
+.keyword-entry textarea{width:100%;min-height:105px;padding:10px;border:1px solid #ded7ce;border-radius:8px;font-size:12px;line-height:1.5;resize:vertical}
+.add-row{display:flex;gap:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border:0;border-radius:8px;background:#171615;color:#fff;font-size:11px;font-weight:800;cursor:pointer;transition:transform .15s,opacity .15s}
+.btn:hover{opacity:.88;transform:translateY(-1px)}
+.btn.secondary{border:1px solid var(--border);background:#fff;color:#292622}
+.btn.blue{background:#328fc4}.btn.purple{background:#7950d9}.btn.green{background:#528c65}
+.btn.danger{background:#fff;color:#a83d48;border:1px solid #e8c9cc}
+.btn.small{padding:7px 10px;font-size:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:14px 0}
+.toolbar-group{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{padding:13px;border:1px solid var(--border);border-radius:11px;background:#fff}
+.stat span{display:block;color:#77716a;font-size:10px;font-weight:700}
+.stat strong{display:block;margin-top:5px;font-size:23px;letter-spacing:-.8px}
+.table-wrap{width:100%;overflow:auto;border:1px solid var(--border);border-radius:11px;background:#fff}
+table{width:100%;min-width:1050px;border-collapse:collapse;text-align:left}
+th{padding:11px 9px;background:#f5f1ea;color:#5c5853;font-size:10px;font-weight:800;white-space:nowrap}
+td{padding:9px;border-top:1px solid #eee8e0;font-size:11px;vertical-align:middle}
+td input,td select{width:100%;min-width:70px;padding:7px;border:1px solid #e2dcd4;border-radius:6px;background:#fff;font-size:11px}
+td .keyword-cell{min-width:190px}
+.status{font-weight:800;border-radius:20px;padding:5px 8px;font-size:9px;white-space:nowrap}
+.status.keep{background:#eaf4eb;color:#39734b}.status.review{background:#fff5dc;color:#8a681a}.status.reject{background:#f9e9e9;color:#a83d48}
+.empty{padding:28px 15px;text-align:center;color:#77716a;font-size:12px}
+.note{padding:12px 14px;border-radius:9px;background:#f7f3eb;color:#5c5853;font-size:11px;line-height:1.55}
+.file-input{display:none}
+.footer-note{margin:18px 0 0;color:#77716a;font-size:10px;line-height:1.5;text-align:center}
+@media(max-width:850px){.seo-landing{padding:28px 20px 36px}.checklist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-title{letter-spacing:-1px}}
+@media(max-width:560px){.seo-landing{padding:24px 15px 30px}.hero-title{font-size:32px;letter-spacing:-1.1px;line-height:1.12}.hero-description{font-size:13px;line-height:1.7}.announcement{width:100%;margin:22px auto 24px;padding:13px 14px;font-size:11px}.checklist-grid,.form-grid{grid-template-columns:minmax(0,1fr);gap:14px}.checklist-card{padding:20px 18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:17px}.panel-heading{flex-direction:column}.toolbar{align-items:stretch}.toolbar-group{width:100%}.toolbar-group .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="seo-landing">
+<div class="seo-container">
+  <header>
+    <p class="eyebrow">SEO WORKSPACE · KEYWORD PLANNING</p>
+    <h1 class="hero-title">SEO Keyword <span class="highlight">Research Planner</span></h1>
+    <p class="hero-description">Collect keyword ideas, validate them in SEMrush, choose the terms worth targeting, and create a clean content brief for AI.</p>
+    <div class="announcement"><strong>YOUR WORKFLOW</strong><code>DISCOVER → VALIDATE → SELECT → CREATE</code><span class="announcement-note">Your research stays in this browser until you export it.</span></div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-heading"><div><span class="section-tag">STEP 01 · PROJECT SETUP</span><h2>Page and project information</h2><p>Start with the page you want to improve. These details are included in your final content brief.</p></div></div>
+    <div class="form-grid">
+      <div class="field"><label for="website">Website</label><input id="website" placeholder="e.g. Starr Western Wear or tempcoclothing.com"></div>
+      <div class="field"><label for="pageType">Page type</label><select id="pageType"><option>Collection page</option><option>Product page</option><option>Blog / guide</option><option>Landing page</option><option>Other</option></select></div>
+      <div class="field"><label for="audience">Target audience</label><input id="audience" placeholder="e.g. Women's Western wear shoppers"></div>
+      <div class="field full"><label for="pageUrl">Target page URL</label><input id="pageUrl" type="url" placeholder="https://example.com/collections/..."></div>
+      <div class="field"><label for="topic">Main topic</label><input id="topic" placeholder="e.g. Women's Western Jackets"></div>
+      <div class="field"><label for="brand">Brand / store context</label><input id="brand" placeholder="e.g. Western apparel retailer"></div>
+      <div class="field"><label for="market">Target market</label><input id="market" value="United States"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel-heading"><div><span class="section-tag">STEP 02 · KEYWORD DISCOVERY</span><h2>Collect keyword ideas</h2><p>Add keywords from your own research. Paste one keyword per line; commas and semicolons are also accepted.</p></div></div>
+    <div class="checklist-grid">
+      <article class="checklist-card card-blue">
+        <header class="card-header"><span class="card-number">1</span><div><p class="card-kicker">Main targets</p><h3 class="card-title">Primary keywords</h3></div></header>
+        <p class="card-description">The main search terms this page should target. Keep this list focused.</p>
+        <div class="keyword-entry"><textarea id="primaryInput" placeholder="womens western jackets&#10;western coats for women"></textarea><button class="btn blue" onclick="addFromBox('primaryInput','Primary')">＋ Add primary keywords</button></div>
+      </article>
+      <article class="checklist-card card-purple">
+        <header class="card-header"><span class="card-number">2</span><div><p class="card-kicker">Related terms</p><h3 class="card-title">Secondary keywords</h3></div></header>
+        <p class="card-description">Closely related terms, styles, materials, product types, and variations.</p>
+        <div class="keyword-entry"><textarea id="secondaryInput" placeholder="womens suede jackets&#10;womens shearling jackets"></textarea><button class="btn purple" onclick="addFromBox('secondaryInput','Secondary')">＋ Add secondary keywords</button></div>
+      </article>
+      <article class="checklist-card card-pink">
+        <header class="card-header"><span class="card-number">3</span><div><p class="card-kicker">Existing visibility</p><h3 class="card-title">Google Search Console</h3></div></header>
+        <p class="card-description">Queries already generating impressions or clicks for this page.</p>
+        <div class="keyword-entry"><textarea id="gscInput" placeholder="womens western coat&#10;cowboy jacket women"></textarea><button class="btn" style="background:#d65b91" onclick="addFromBox('gscInput','GSC')">＋ Add GSC keywords</button></div>
+      </article>
+      <article class="checklist-card card-blue">
+        <header class="card-header"><span class="card-number">4</span><div><p class="card-kicker">Tool research</p><h3 class="card-title">SEMrush keywords</h3></div></header>
+        <p class="card-description">Add SEMrush keywords manually or import a CSV export from SEMrush.</p>
+        <div class="keyword-entry"><textarea id="semrushInput" placeholder="womens winter jacket&#10;faux suede western jacket"></textarea><button class="btn blue" onclick="addFromBox('semrushInput','SEMrush keywords')">＋ Add manually</button><label class="btn secondary" for="semrushCardFile" style="cursor:pointer">↑ Import SEMrush CSV</label><input class="file-input" id="semrushCardFile" type="file" accept=".csv,text/csv" onchange="importSemrush(event)"></div>
+      </article>
+      <article class="checklist-card card-purple">
+        <header class="card-header"><span class="card-number">5</span><div><p class="card-kicker">Specific searches</p><h3 class="card-title">Long-tail keywords</h3></div></header>
+        <p class="card-description">Detailed searches, questions, and phrases that reveal a specific need.</p>
+        <div class="keyword-entry"><textarea id="longtailInput" placeholder="warm western jackets for women&#10;womens suede jacket with sherpa lining"></textarea><button class="btn purple" onclick="addFromBox('longtailInput','Long-tail')">＋ Add long-tail keywords</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:18px">
+    <div class="panel-heading"><div><span class="section-tag">STEP 03 · CONTENT DIRECTION</span><h2>Writing tone and instructions</h2><p>Set the tone and give clear instructions about what to include or avoid in the content.</p></div></div>
+    <div class="form-grid">
+      <div class="field"><label for="tone">Writing tone</label><select id="tone"><option>Warm, welcoming, and conversational</option><option>Friendly Western lifestyle</option><option>Professional and informative</option><option>Modern and fashion-focused</option><option>Rugged and authentic Western</option><option>Custom tone (add in notes)</option></select></div>
+      <div class="field"><label for="contentLength">Content length</label><select id="contentLength"><option>Natural length based on page</option><option>Short</option><option>Medium</option><option>Detailed</option></select></div>
+      <div class="field full"><label for="productDetails">Product Details &amp; Important Information</label><textarea id="productDetails" placeholder="Add relevant product details, materials, features, styles, designs, and brands. Include only facts you want reflected in the content."></textarea><span class="hint">Use this space for accurate product and collection context. Leave blank when there are no specific details to include.</span></div>
+      <div class="field full" id="collectionPlacement" hidden>
+        <label>Collection content placement</label>
+        <span class="hint">Choose which collection-page content sections you want the AI to write. Select both when you need a short introduction and a larger SEO section.</span>
+        <div class="checkbox-options">
+          <label class="checkbox-option"><input type="checkbox" id="topContent"> Top content</label>
+          <label class="checkbox-option"><input type="checkbox" id="bottomContent"> Bottom content</label>
+        </div>
+      </div>
+      <div class="field full"><label for="notes">Additional instructions / things to include or avoid</label><textarea id="notes" placeholder="Things to include: mention layering and winter warmth. Things to avoid: repetitive SEO phrases or unsupported product claims."></textarea></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading"><div><span class="section-tag">STEP 05 · LINK BUILDING</span><h2>Links to include or pursue</h2><p>Plan useful internal links and any relevant external references for this page.</p></div></div>
+    <div class="form-grid">
+      <div class="field full"><label for="internalLinks">Internal links</label><textarea id="internalLinks" placeholder="Add relevant links to other pages on your website. Include the destination URL and suggested anchor text when possible.&#10;Example: Women's Western Jackets — https://example.com/collections/womens-jackets — anchor: women's Western jackets"></textarea><span class="hint">Use links to relevant collections, products, buying guides, and related content on your own website.</span></div>
+      <div class="field full"><label for="externalLinks">External links / link-building opportunities</label><textarea id="externalLinks" placeholder="Add useful external resources, brand pages, publications, partner websites, or link-building targets. Include URLs and suggested anchor text when known."></textarea><span class="hint">Only include trustworthy, relevant sources or realistic outreach opportunities. Do not invent URLs.</span></div>
+      <div class="field full"><label for="linkInstructions">Linking instructions</label><textarea id="linkInstructions" placeholder="Example: Link to the hat sizing guide where relevant. Use descriptive anchor text and avoid repeating the same exact-match anchor text."></textarea></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading"><div><span class="section-tag">STEP 04 · SEMRUSH VALIDATION</span><h2>Import and validate your SEMrush keywords</h2><p>Import your SEMrush export here to bring keyword-level search intent into your keyword list and AI content brief. You can also import directly from the SEMrush keywords card in Step 2.</p></div></div>
+    <div class="note"><strong>How this works:</strong> Export your discovered keywords, research them in SEMrush, then import the downloaded CSV below. The planner will read the keyword and intent columns when they are available. It does not connect directly to SEMrush or fetch live data.</div>
+    <div class="field" style="max-width:560px;margin:16px 0"><label for="semrushStepFile">Import SEMrush CSV report</label><input id="semrushStepFile" type="file" accept=".csv,text/csv" onchange="importSemrush(event)"><span class="hint">Upload a SEMrush keyword export. Search intent will be saved per keyword and included in your AI content brief.</span></div>
+    <div class="toolbar">
+      <div class="toolbar-group"><button class="btn blue" onclick="exportSemrush()">↓ Export keywords for SEMrush (CSV)</button></div>
+      <div class="toolbar-group"><button class="btn secondary" onclick="addManual()">＋ Add one keyword</button><button class="btn danger" onclick="clearAll()">Clear all</button></div>
+    </div>
+    <div class="toolbar">
+      <div class="toolbar-group"><input id="searchFilter" class="inline-input" style="width:220px" placeholder="Search keywords..." oninput="render()"><select id="sourceFilter" class="inline-input" style="width:160px" onchange="render()"><option value="All">All sources</option><option>Primary</option><option>Secondary</option><option>GSC</option><option>SEMrush keywords</option><option>Long-tail</option><option>Manual</option></select></div>
+      <span class="section-tag">YOUR KEYWORD LIST</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Keyword</th><th>Category</th><th>Source</th><th>Keyword intent</th><th>Keyword notes (optional)</th><th></th></tr></thead>
+        <tbody id="keywordRows"><tr><td colspan="6" class="empty">Your keywords will appear here after you add them above.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading"><div><span class="section-tag">STEP 06 · CONTENT HANDOFF</span><h2>Build your AI content brief</h2><p>Bring all the keywords you collected into one clear content brief, together with your project details and writing instructions.</p></div></div>
+    <div class="toolbar">
+      <div class="toolbar-group"><button class="btn green" onclick="exportBrief()">↓ Download AI content brief (.txt)</button><button class="btn secondary" onclick="exportKeywordList()">↓ Download keyword list (.csv)</button><button class="btn secondary" onclick="copyBrief()">Copy brief</button></div>
+    </div>
+    <div class="note">Review your keyword list before handing off the brief. Use SEMrush research to help prioritize terms, but keep the final copy natural and useful for customers.</div>
+    <p class="footer-note">Your project is held in this page while it remains open. Export your files to keep a copy. No information is sent to a server.</p>
+  </section>
+</div>
+</main>
+<script>
+let keywords=[];
+let nextId=1;
+const $=id=>document.getElementById(id);
+function clean(s){return String(s??"").trim()}
+function keyNorm(s){return clean(s).toLowerCase().replace(/\s+/g," ")}
+function addKeyword(term,source,category){
+  term=clean(term);if(!term)return;
+  const exists=keywords.find(k=>keyNorm(k.keyword)===keyNorm(term));
+  if(exists){if(exists.source!==source && !exists.source.split(" / ").includes(source)) exists.source += " / "+source;return}
+  keywords.push({id:nextId++,keyword:term,category:category||"Unassigned",source,intent:"Not supplied",notes:""});
+}
+function addFromBox(id,source){
+  const raw=$(id).value;
+  const terms=raw.split(/[\n,;]+/).map(clean).filter(Boolean);
+  if(!terms.length){alert("Add one or more keywords first.");return}
+  terms.forEach(t=>addKeyword(t,source,source==="Primary"?"Primary":source==="Secondary"?"Secondary":"Supporting"));
+  $(id).value="";render();
+}
+function addManual(){
+  const term=prompt("Enter a keyword or search phrase:");if(!term)return;
+  addKeyword(term,"Manual","Supporting");render();
+}
+function render(){
+  const q=keyNorm($("searchFilter").value),src=$("sourceFilter").value;
+  const filtered=keywords.filter(k=>(!q||keyNorm(k.keyword).includes(q))&&(src==="All"||k.source.split(" / ").includes(src)));
+  $("keywordRows").innerHTML=filtered.length?filtered.map(k=>`<tr>
+    <td><input class="keyword-cell" aria-label="Keyword" value="${esc(k.keyword)}" onchange="update(${k.id},'keyword',this.value)"></td>
+    <td><select aria-label="Category" onchange="update(${k.id},'category',this.value)">${opts(["Primary","Secondary","Supporting","Long-tail","Question","Other"],k.category)}</select></td>
+    <td><span>${esc(k.source)}</span></td>
+    <td><select aria-label="Keyword search intent" onchange="update(${k.id},'intent',this.value)">${opts(["Not supplied","Informational","Navigational","Commercial","Transactional","Local","Mixed"],k.intent||"Not supplied")}</select></td>
+    <td><input aria-label="Keyword notes" placeholder="Optional context" value="${esc(k.notes||"")}" onchange="update(${k.id},'notes',this.value)"></td>
+    <td><button class="btn small danger" onclick="removeKeyword(${k.id})">×</button></td>
+  </tr>`).join(""):'<tr><td colspan="6" class="empty">No matching keywords. Adjust your search or add more keywords.</td></tr>';
+}
+function opts(values,current){return values.map(v=>`<option value="${esc(v)}" ${v===current?"selected":""}>${v||"Select intent"}</option>`).join("")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function update(id,field,value){const k=keywords.find(x=>x.id===id);if(k)k[field]=value}
+function removeKeyword(id){keywords=keywords.filter(k=>k.id!==id);render()}
+function clearAll(){if(!confirm("Clear all keywords from this project? Export your work first if you need a copy."))return;keywords=[];render()}
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
+function download(name,content,type="text/plain;charset=utf-8"){const blob=new Blob(["\ufeff",content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function exportSemrush(){
+  const rows=[["Keyword","Source","Category","Intent","Notes"],...keywords.map(k=>[k.keyword,k.source,k.category,k.intent||"Not supplied",k.notes||""])];
+  download("semrush-keyword-research.csv",rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+}
+function parseCSV(text){
+  text=String(text||"").replace(/^\uFEFF/,"");
+  const firstLine=(text.split(/\r?\n/,1)[0]||"");
+  const delimiters=[",",";","\t"];
+  const delimiter=delimiters.map(d=>({d,count:(firstLine.match(new RegExp(d==="\t"?"\\t":d===";"?";":",","g"))||[]).length})).sort((a,b)=>b.count-a.count)[0].d;
+  const rows=[];let row=[],field="",quoted=false;
+  for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){field+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===delimiter&&!quoted){row.push(field);field=""}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&n==="\n")i++;row.push(field);if(row.some(x=>clean(x)))rows.push(row);row=[];field=""}else field+=c}
+  row.push(field);if(row.some(x=>clean(x)))rows.push(row);return rows;
+}
+function normalizeIntent(value){
+ const v=clean(value).toLowerCase();
+ if(v.includes("inform"))return "Informational";
+ if(v.includes("navig"))return "Navigational";
+ if(v.includes("transaction"))return "Transactional";
+ if(v.includes("commercial"))return "Commercial";
+ if(v.includes("local"))return "Local";
+ if(v.includes("mixed"))return "Mixed";
+ return clean(value)||"Not supplied";
+}
+function importSemrush(event){
+  const file=event.target.files[0];if(!file)return;const reader=new FileReader();
+  reader.onload=()=>{
+    const rows=parseCSV(String(reader.result||""));if(rows.length<2){alert("The CSV appears to be empty.");return}
+    const headers=rows[0].map(h=>keyNorm(h).replace(/[^a-z0-9% ]/g,""));
+    const find=(patterns)=>headers.findIndex(h=>patterns.some(p=>h===p||h.includes(p)));
+    const ki=find(["keyword","search query"]);
+    const ii=find(["intent","keyword intent","intent type"]);
+    if(ki<0){alert("Couldn't identify a Keyword column. Please import a SEMrush CSV containing a Keyword column.");return}
+    let count=0,intentCount=0;
+    rows.slice(1).forEach(r=>{
+      const term=clean(r[ki]);if(!term)return;
+      let k=keywords.find(x=>keyNorm(x.keyword)===keyNorm(term));
+      if(!k){addKeyword(term,"SEMrush keywords","Supporting");k=keywords[keywords.length-1]}
+      if(ii>=0 && clean(r[ii])){k.intent=normalizeIntent(r[ii]);intentCount++}
+      count++;
+    });
+    render();alert("Imported or updated "+count+" keyword rows"+(intentCount?"; captured search intent for "+intentCount+" keywords.":". No recognizable Intent column was found, so intent can be entered manually in the keyword table."));event.target.value="";
+  };reader.readAsText(file);
+}
+function updateCollectionPlacement(){
+ const isCollection=$("pageType").value==="Collection page";
+ $("collectionPlacement").hidden=!isCollection;
+}
+$("pageType").addEventListener("change",updateCollectionPlacement);
+updateCollectionPlacement();
+function project(){
+ return {collectionSections:[$("topContent").checked?"Top content":"",$("bottomContent").checked?"Bottom content":""].filter(Boolean),website:$("website").value,pageType:$("pageType").value,audience:$("audience").value,pageUrl:$("pageUrl").value,topic:$("topic").value,brand:$("brand").value,market:$("market").value,productDetails:$("productDetails").value,tone:$("tone").value,contentLength:$("contentLength").value,notes:$("notes").value,internalLinks:$("internalLinks").value,externalLinks:$("externalLinks").value,linkInstructions:$("linkInstructions").value};
+}
+function exportKeywordList(){
+ const rows=[["Keyword","Category","Source","Intent","Notes"],...keywords.map(k=>[k.keyword,k.category,k.source,k.intent||"Not supplied",k.notes||""])];
+ download("seo-keyword-list.csv",rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+}
+function buildBrief(){
+ const p=project();
+ const fmt=keywords.length?keywords.map(k=>`- ${k.keyword} | Category: ${k.category} | Source: ${k.source} | Search intent: ${k.intent||"Not supplied"}${k.notes?` | Notes: ${k.notes}`:""}`).join("\n"):"No keywords supplied.";
+ return `SEO CONTENT BRIEF
+=================
+
+PROJECT
+Website: ${p.website||"Not supplied"}
+Page type: ${p.pageType}
+${p.pageType==="Collection page"?`Collection content requested: ${p.collectionSections.length?p.collectionSections.join(" and "):"Not specified"}`:""}
+Page URL: ${p.pageUrl||"Not supplied"}
+Main topic: ${p.topic||"Not supplied"}
+Target audience: ${p.audience||"Not supplied"}
+Brand / store context: ${p.brand||"Not supplied"}
+Target market: ${p.market}
+
+KEYWORD LIST (${keywords.length})
+${fmt}
+
+PRODUCT DETAILS & IMPORTANT INFORMATION
+${p.productDetails||"Not supplied"}
+
+WRITING DIRECTION
+Tone: ${p.tone}
+Content length: ${p.contentLength}
+Additional instructions: ${p.notes||"None supplied"}
+
+LINK BUILDING
+Internal links:
+${p.internalLinks||"Not supplied"}
+
+External links / link-building opportunities:
+${p.externalLinks||"Not supplied"}
+
+Linking instructions:
+${p.linkInstructions||"None supplied"}
+
+INSTRUCTIONS FOR CONTENT CREATION
+- Act as an SEO content strategist.
+- Use the primary keyword as the main topic.
+- Include each supplied keyword naturally where it fits the content; avoid awkward phrasing and keyword stuffing.
+- Use the keyword intent to better place and add background to each keyword when provided.
+- Write original, useful content for customers, not search engines alone.
+- Do not invent product specifications, materials, features, or brand claims.
+- Suggest a suitable heading structure and relevant FAQs when appropriate.
+- Provide an SEO title and meta description when requested.
+`;
+}
+function exportBrief(){download("seo-content-brief.txt",buildBrief())}
+async function copyBrief(){try{await navigator.clipboard.writeText(buildBrief());alert("Content brief copied.")}catch(e){alert("Clipboard access is unavailable. Download the brief instead.")}}
+render();
+</script>
+</body>
+</html>
